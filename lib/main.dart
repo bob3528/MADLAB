@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import 'block.dart'; // able to use the standardised block
+
 void main() {
   runApp(const MyApp());
 }
@@ -41,7 +43,7 @@ class MyApp extends StatelessWidget {
           ),
         ),
       ),
-    ); // end MaterialApp w ;
+    );
   }
 }
 
@@ -67,7 +69,7 @@ class ProfileHeader extends StatelessWidget {
         const SizedBox(height: 10), // SizedBox creates gap
         // 2. Name
         const Text(
-          "Gopal",
+          "Gopal Varma",
           style: TextStyle(
             fontSize: 30,
             fontWeight: FontWeight.bold,
@@ -98,91 +100,28 @@ class ProfileHeader extends StatelessWidget {
         ),
         const SizedBox(height: 40),
 
-        // 4. Bottom Cards Row
+        // 4. Bottom Cards Row ; There are 3 cards
         Padding(
-          padding: const EdgeInsets.symmetric(
-            horizontal: 20,
-          ), // Provide space horizontally for each cards
+          padding: const EdgeInsets.symmetric(horizontal: 20),
           child: Row(
-            mainAxisAlignment:
-                MainAxisAlignment.spaceBetween, // Adds spaces btw the cards
-            children: [
-              // 1st Card
-              Container(
-                padding: const EdgeInsets.all(16), // Card edge padding
-                decoration: const BoxDecoration(
-                  color: Colors.purpleAccent,
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment
-                      .start, // Align content to left(from start)
-                  children: [
-                    Image.asset(
-                      'assets/images/Gopal_Pro.jpg',
-                      width: 38,
-                    ),
-                    const SizedBox(height: 10),
-                    const Text("Hi Im Gopal"),
-                    const SizedBox(height: 10),
-                    const Text("Gopal Varma"),
-                  ],
-                ),
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: const [
+              Block(
+                "Hi Im Gopal",
+                "assets/images/Gopal_Pro.jpg",
+                colour: Color.fromARGB(255, 220, 251, 64),
+                number: 19,
               ),
-              // 2nd Card
-              Container(
-                padding: const EdgeInsets.all(16),
-                decoration: const BoxDecoration(
-                  color: Colors.purpleAccent,
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Image.asset(
-                      'assets/images/Gopal_Pro.jpg',
-                      width: 38,
-                    ),
-                    const SizedBox(height: 10),
-                    const Text("Hi Im Gopal"),
-                    const SizedBox(height: 10),
-                    const Text("Gopal Varma"),
-                  ],
-                ),
+              Block(
+                "I am THE Gopal Varma",
+                "assets/images/Gopal_Pro.jpg",
+                colour: Color.fromARGB(255, 42, 193, 47),
+                number: 115,
               ),
-              // 3rd Card
-              Container(
-                padding: const EdgeInsets.all(16),
-                decoration: const BoxDecoration(color: Colors.purpleAccent),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Image.asset(
-                      'assets/images/Gopal_Pro.jpg',
-                      width: 50,
-                    ),
-                    const SizedBox(height: 10),
-                    const Text("Hi Im Gopal"),
-                    const SizedBox(height: 10),
-                    const Text("Gopal Varma"),
-                  ],
-                ),
-              ),
-              // 4th Card
-              Container(
-                padding: const EdgeInsets.all(16),
-                decoration: const BoxDecoration(color: Colors.purpleAccent),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Image.asset(
-                      'assets/images/Gopal_Pro.jpg',
-                      width: 50,
-                    ),
-                    const SizedBox(height: 10),
-                    const Text("Hi Im Gopal"),
-                    const SizedBox(height: 10),
-                    const Text("Gopal Varma"),
-                  ],
-                ),
+              Block(
+                "I dont have Aura, Aura have me",
+                "assets/images/Gopal_Pro.jpg",
+                colour: Color.fromARGB(255, 243, 79, 33),
               ),
             ],
           ),
