@@ -6,3 +6,4 @@ Mobile Application Development LABS
 
 - **Lab 2** - Basic Profile UI
 - **Lab 3** - Profile Page With Cards
+- **Lab 4** - Reusable custom Block widget
