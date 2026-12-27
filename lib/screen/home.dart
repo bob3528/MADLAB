@@ -1,9 +1,17 @@
 import 'package:flutter/material.dart';
 
-import '../block.dart';
+import '../components/block.dart';
+import '../components/mood_selector.dart';
 
 class HomePage extends StatelessWidget {
-  const HomePage({super.key});
+  final bool isDarkMode;
+  final void Function() onToggleTheme; // stores a method
+
+  const HomePage({
+    super.key,
+    required this.isDarkMode,
+    required this.onToggleTheme,
+  });
 
   void doSomething() {
     print("FreeKepci!");
@@ -12,6 +20,7 @@ class HomePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      // Scaffold provides AppBar and body
       appBar: AppBar(
         leading: IconButton(
           onPressed: doSomething,
@@ -19,7 +28,23 @@ class HomePage extends StatelessWidget {
         ),
         backgroundColor: const Color.fromARGB(255, 143, 67, 196),
         title: const Text("MyProfile"),
+
+        // actions places widgets on the right side of AppBar
+        actions: [
+          IconButton(
+            // condition ? if true : if false
+            // shows sun in dark mode and moon in light mode
+            icon: Icon(
+              isDarkMode ? Icons.light_mode : Icons.dark_mode,
+            ),
+
+            // calls the method passed from main.dart when pressed
+            onPressed: onToggleTheme,
+          ),
+        ],
       ),
+
+      // Allows vertical scrolling and centres content
       body: const SingleChildScrollView(
         child: Center(
           child: Padding(
@@ -43,35 +68,39 @@ class ProfileHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Column(
-      mainAxisSize: MainAxisSize
-          .min, // Column uses only the vertical space required by children
+      mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
         // 1. Main Avatar
         ClipOval(
           child: Image.asset(
-            'assets/images/Gopal_Pro.jpg', // use / instead of \
+            'assets/images/Gopal_Pro.jpg',
             width: 200,
             height: 200,
-            fit: BoxFit.cover, // Won't distort pic
+            fit: BoxFit.cover, // maintains image proportions
           ),
         ),
-        const SizedBox(height: 10), // SizedBox creates gap
+
+        const SizedBox(height: 10),
+
         // 2. Name
         const Text(
-          "Gopal Varma",
+          "Gopal",
           style: TextStyle(
             fontSize: 30,
             fontWeight: FontWeight.bold,
           ),
         ),
+
         const SizedBox(height: 10),
 
-        // 3. Image Tag with border colors
+        // 3. Student Tag
         Container(
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+          padding: const EdgeInsets.symmetric(
+            horizontal: 14,
+            vertical: 6,
+          ),
           decoration: BoxDecoration(
-            // Border with circular edge
             color: const Color.fromARGB(255, 116, 105, 132),
             borderRadius: BorderRadius.circular(88.888),
           ),
@@ -84,34 +113,46 @@ class ProfileHeader extends StatelessWidget {
                 color: Color.fromARGB(255, 237, 235, 236),
               ),
               SizedBox(width: 4),
-              Text("Student", style: TextStyle(fontWeight: FontWeight.bold)),
+              Text(
+                "Student",
+                style: TextStyle(fontWeight: FontWeight.bold),
+              ),
             ],
           ),
         ),
+        const SizedBox(height: 30),
+
+        // 4. Mood Selector
+        // Reusable StatefulWidget that manages mood selection - Agent
+        const MoodSelector(),
+
         const SizedBox(height: 40),
 
-        // 4. Bottom Cards Row ; There are 3 cards
+        // 5. Bottom Cards
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 20),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: const [
+
+          // Wrap moves cards to the next row if there is no space
+          child: const Wrap(
+            spacing: 20, // horizontal gap
+            runSpacing: 20, // vertical gap
+            alignment: WrapAlignment.center,
+            children: [
               Block(
                 "Hi Im Gopal",
                 "assets/images/Gopal_Pro.jpg",
-                colour: Color.fromARGB(255, 220, 251, 64),
+                colour: Colors.purpleAccent,
                 number: 19,
               ),
               Block(
-                "I am THE Gopal Varma",
+                "Gopal Varma",
                 "assets/images/Gopal_Pro.jpg",
-                colour: Color.fromARGB(255, 42, 193, 47),
-                number: 115,
+                colour: Colors.green,
               ),
               Block(
-                "I dont have Aura, Aura have me",
+                "Student",
                 "assets/images/Gopal_Pro.jpg",
-                colour: Color.fromARGB(255, 243, 79, 33),
+                colour: Colors.blue,
               ),
             ],
           ),
