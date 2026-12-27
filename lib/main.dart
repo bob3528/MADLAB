@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 
-import 'screen/home.dart'; // able to access HomePage
+import 'screen/home.dart';
+import 'screen/settings.dart'; // access the second screen
 
 void main() {
   runApp(const MyApp());
 }
 
-// StatefulWidget because the theme can change
 class MyApp extends StatefulWidget {
   const MyApp({super.key});
 
@@ -14,14 +14,15 @@ class MyApp extends StatefulWidget {
   State<MyApp> createState() => _MyAppState();
 }
 
-// Stores and manages the changing state of MyApp
 class _MyAppState extends State<MyApp> {
-  ThemeMode _themeMode = ThemeMode.light; // default theme
+  ThemeMode _themeMode = ThemeMode.light;
 
-  // Method to switch between light and dark mode
+  // keeps track of which page is currently selected
+  int _selectedIndex = 0; // 0 = Home, 1 = Rocket
+
+  // switches between light and dark mode
   void _toggleTheme() {
     setState(() {
-      // setState tells Flutter to rebuild the UI
       if (_themeMode == ThemeMode.light) {
         _themeMode = ThemeMode.dark;
       } else {
@@ -30,22 +31,52 @@ class _MyAppState extends State<MyApp> {
     });
   }
 
+  // receives the index of the navigation button pressed
+  void _onNavigationTapped(int index) {
+    setState(() {
+      _selectedIndex = index; // updates the current page
+    });
+  }
+
+  // reusable private method that returns the navigation bar
+  BottomNavigationBar _bottomNavigationBar() {
+    return BottomNavigationBar(
+      currentIndex: _selectedIndex, // highlights selected button
+      onTap: _onNavigationTapped, // passes index when tapped
+
+      items: const [
+        BottomNavigationBarItem(
+          icon: Icon(Icons.home),
+          label: 'Home',
+        ),
+        BottomNavigationBarItem(
+          icon: Icon(Icons.rocket),
+          label: 'Rocket',
+        ),
+      ],
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
 
-      theme: ThemeData.light(), // light theme settings
-      darkTheme: ThemeData.dark(), // dark theme settings
-      themeMode: _themeMode, // determines current theme
+      theme: ThemeData.light(),
+      darkTheme: ThemeData.dark(),
+      themeMode: _themeMode,
 
-      home: HomePage(
-        // returns true if current theme is dark
-        isDarkMode: _themeMode == ThemeMode.dark,
-
-        // passes the method instead of executing it
-        onToggleTheme: _toggleTheme,
-      ),
+      // ternary operator determines which page to display
+      // if index is 0, show HomePage, otherwise SettingsScreen
+      home: _selectedIndex == 0
+          ? HomePage(
+              isDarkMode: _themeMode == ThemeMode.dark,
+              onToggleTheme: _toggleTheme,
+              bottomNavigationBar: _bottomNavigationBar(),
+            )
+          : SettingsScreen(
+              bottomNavigationBar: _bottomNavigationBar(),
+            ),
     );
   }
 }

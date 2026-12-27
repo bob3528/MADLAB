@@ -5,12 +5,16 @@ import '../components/mood_selector.dart';
 
 class HomePage extends StatelessWidget {
   final bool isDarkMode;
-  final void Function() onToggleTheme; // stores a method
+  final void Function() onToggleTheme;
+
+  // stores the navigation bar passed from main.dart
+  final Widget bottomNavigationBar;
 
   const HomePage({
     super.key,
     required this.isDarkMode,
     required this.onToggleTheme,
+    required this.bottomNavigationBar,
   });
 
   void doSomething() {
@@ -58,6 +62,8 @@ class HomePage extends StatelessWidget {
           ),
         ),
       ),
+      // displays navigation bar at the bottom of the screen
+      bottomNavigationBar: bottomNavigationBar,
     );
   }
 }
